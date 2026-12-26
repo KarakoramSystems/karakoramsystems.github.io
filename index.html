@@ -878,8 +878,35 @@
         color: #d0a264;
         font-size: 20px;
       }
+      .service-visual {
+        position: relative;
+        height: 104px;
+        margin: 19px 0 7px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 245, 225, 0.09);
+        border-radius: 12px;
+        background: radial-gradient(ellipse at 70% 30%, rgba(203, 155, 81, 0.13), transparent 55%), rgba(0, 0, 0, 0.19);
+        transition: transform 0.3s, border-color 0.3s, background 0.3s;
+      }
+      .service-card:hover .service-visual {
+        transform: translateZ(8px);
+        border-color: rgba(203, 155, 81, 0.32);
+        background: radial-gradient(ellipse at 70% 30%, rgba(203, 155, 81, 0.22), transparent 58%), rgba(0, 0, 0, 0.17);
+      }
+      .web-visual:before { content: ""; position: absolute; inset: 13px 16px; border: 1px solid rgba(232, 220, 199, 0.22); border-radius: 6px; background: rgba(8, 8, 7, 0.58); }
+      .web-visual span { position: relative; z-index: 1; display: inline-block; width: 5px; height: 5px; margin: 20px 0 0 24px; border-radius: 50%; background: #cb9b51; }
+      .web-visual span + span { margin-left: 3px; background: rgba(232, 220, 199, 0.25); }
+      .web-visual span + span + span { margin-left: 3px; background: rgba(232, 220, 199, 0.25); }
+      .web-visual i,.web-visual b { position: absolute; z-index: 1; left: 25px; height: 5px; border-radius: 5px; background: linear-gradient(90deg, rgba(203,155,81,.72), rgba(203,155,81,.08)); }
+      .web-visual i { top: 47px; width: 48%; }.web-visual b { top: 61px; width: 31%; opacity: .55; }
+      .mobile-visual:before { content: ""; position: absolute; top: 8px; left: calc(50% - 26px); width: 52px; height: 86px; border: 1px solid rgba(232,220,199,.35); border-radius: 11px; background: linear-gradient(155deg, rgba(203,155,81,.14), rgba(8,8,7,.86)); box-shadow: 0 0 24px rgba(203,155,81,.08); }
+      .mobile-visual i { position: absolute; top: 21px; left: calc(50% - 13px); width: 26px; height: 26px; border: 1px solid rgba(203,155,81,.6); border-radius: 8px; }
+      .mobile-visual span,.mobile-visual b { position: absolute; left: calc(50% - 15px); width: 30px; height: 4px; border-radius: 4px; background: rgba(232,220,199,.32); }.mobile-visual span { top: 58px; }.mobile-visual b { top: 68px; width: 21px; }
+      .system-visual i { position: absolute; display: block; width: 28px; height: 24px; border: 1px solid rgba(203,155,81,.5); border-radius: 6px; background: rgba(203,155,81,.08); }.system-visual i:nth-child(1) { left: 16%; top: 16px; }.system-visual i:nth-child(2) { right: 16%; top: 16px; }.system-visual i:nth-child(3) { left: 16%; bottom: 14px; }.system-visual i:nth-child(4) { right: 16%; bottom: 14px; }
+      .system-visual b { position: absolute; left: 31%; top: 50%; width: 38%; height: 1px; background: rgba(203,155,81,.52); transform: rotate(25deg); }.system-visual b:last-child { transform: rotate(-25deg); }
+      .consult-visual i { position: absolute; bottom: 18px; width: 14px; border: 1px solid rgba(203,155,81,.44); border-radius: 5px 5px 2px 2px; background: linear-gradient(0deg,rgba(203,155,81,.28),rgba(203,155,81,.04)); transition: height .3s; }.consult-visual i:nth-child(1) { left: 25%; height: 27px; }.consult-visual i:nth-child(2) { left: 43%; height: 45px; }.consult-visual i:nth-child(3) { left: 61%; height: 61px; }.consult-visual b { position: absolute; left: 23%; top: 32px; width: 54%; height: 30px; border-top: 1px solid rgba(240,208,143,.66); transform: skewY(-20deg); }
       .service-card h3 {
-        margin: 25px 0 10px;
+        margin: 14px 0 10px;
         font:
           500 20px "Space Grotesk",
           sans-serif;
@@ -1451,6 +1478,7 @@
           <div class="service-grid">
             <article class="service-card">
               <div class="service-icon">↗</div>
+              <div class="service-visual web-visual" aria-hidden="true"><span></span><span></span><span></span><i></i><b></b></div>
               <h3>Web applications</h3>
               <p>
                 Replace scattered spreadsheets and manual handoffs with one
@@ -1460,6 +1488,7 @@
             </article>
             <article class="service-card">
               <div class="service-icon">▣</div>
+              <div class="service-visual mobile-visual" aria-hidden="true"><i></i><span></span><b></b></div>
               <h3>Mobile apps</h3>
               <p>
                 Give customers or staff a simpler way to get things done on the
@@ -1469,6 +1498,7 @@
             </article>
             <article class="service-card">
               <div class="service-icon">⌘</div>
+              <div class="service-visual system-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b></div>
               <h3>Custom software</h3>
               <p>
                 Connect the parts of your operation that off-the-shelf tools
@@ -1478,6 +1508,7 @@
             </article>
             <article class="service-card">
               <div class="service-icon">◉</div>
+              <div class="service-visual consult-visual" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
               <h3>Technical consulting</h3>
               <p>
                 Get a grounded second opinion on architecture, product
